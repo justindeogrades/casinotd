@@ -1,7 +1,9 @@
 [gd_resource type="Theme" format=3 uid="uid://befdv2ny1undv"]
 
 [ext_resource type="Texture2D" uid="uid://dyogwbo4w41qn" path="res://themes/main menu/checkbox on.png" id="1_4gqhl"]
+[ext_resource type="Texture2D" uid="uid://6vh0kydtsryl" path="res://themes/main menu/checkbox disabled.png" id="2_4gqhl"]
 [ext_resource type="Texture2D" uid="uid://blm1nf5u8w2tm" path="res://themes/main menu/checkbox off.png" id="2_be71i"]
+[ext_resource type="Texture2D" uid="uid://2ysobqthd8o2" path="res://themes/main menu/checkbox disabled on.png" id="2_co8sn"]
 [ext_resource type="Texture2D" uid="uid://bb6ntai8ndw43" path="res://themes/main menu/slider_knob.png" id="3_co8sn"]
 [ext_resource type="FontFile" uid="uid://jnd2pjhmm8ot" path="res://fonts/Tengoku.ttf" id="5_h0d8s"]
 
@@ -39,7 +41,9 @@ Button/styles/hover = SubResource("StyleBoxEmpty_djdlk")
 Button/styles/normal = SubResource("StyleBoxEmpty_058lc")
 Button/styles/pressed = SubResource("StyleBoxEmpty_ik4eo")
 CheckButton/icons/checked = ExtResource("1_4gqhl")
+CheckButton/icons/checked_disabled = ExtResource("2_co8sn")
 CheckButton/icons/unchecked = ExtResource("2_be71i")
+CheckButton/icons/unchecked_disabled = ExtResource("2_4gqhl")
 HSlider/icons/grabber = ExtResource("3_co8sn")
 HSlider/icons/grabber_highlight = ExtResource("3_co8sn")
 HSlider/styles/slider = SubResource("StyleBoxLine_be71i")

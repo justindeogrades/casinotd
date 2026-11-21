@@ -209,7 +209,7 @@ theme_override_font_sizes/font_size = 12
 text = "(Start at wave 5 with extra money.
 Clear 20 waves to permanently unlock)"
 
-[node name="HeadstartButton" type="CheckBox" parent="PlayContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=2106742538]
+[node name="HeadstartButton" type="CheckButton" parent="PlayContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=111115087]
 layout_mode = 2
 
 [node name="ConfirmPlayButton" type="Button" parent="PlayContainer/MarginContainer/VBoxContainer" unique_id=1345787899]
