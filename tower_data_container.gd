@@ -2,7 +2,9 @@ extends Control
 
 @export var level_label : Label
 @export var name_label : Label
+@export var shot_type_label : Label
 @export var total_damage_label : Label
+@export var best_damage_label : Label
 @export var priority_label : Label
 @export var attribute_names_label : Label
 @export var attribute_data_label : Label
@@ -37,6 +39,7 @@ func update_with_new_tower(new_tower : Tower) -> void:
 	
 	level_label.text = "Level " + str(tower.level)
 	name_label.text = tower.tower_name
+	shot_type_label.text = "Shot type: " + G.shot_type_to_string(tower.shot_type)
 	total_damage_label.set_effective_value(tower.total_damage_dealt)
 	total_damage_label.fix_displayed_value()
 	reroll_label.text = "Reroll cost - $" + str(int(tower.upgrade_cost * 0.2)) + " (max " + str(tower.level) + ")"

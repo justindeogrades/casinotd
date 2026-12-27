@@ -11,6 +11,7 @@ extends PanelContainer
 
 var tower : Tower
 var reroll_cost : int
+var player_money : int
 var rerolls_remaining : int
 var ban_cost : int
 var can_ban : bool
@@ -19,9 +20,10 @@ signal accepted(tower : Tower)
 signal rerolled(cost : int)
 signal banned(tower : Tower)
 
-func init(t : Tower, rc : int, rr : int, b : int, c : bool) -> void:
+func init(t : Tower, rc : int, pm : int, rr : int, b : int, c : bool) -> void:
 	tower = t
 	reroll_cost = rc
+	player_money = pm
 	rerolls_remaining = rr
 	ban_cost = b
 	can_ban = c
@@ -37,7 +39,7 @@ func init(t : Tower, rc : int, rr : int, b : int, c : bool) -> void:
 	reroll_button.text = "Reroll - $" + str(reroll_cost) + " (" + str(rerolls_remaining) + " remaining)"
 	ban_button.text = "Ban - $" + str(ban_cost)
 	
-	if rerolls_remaining <= 0:
+	if rerolls_remaining <= 0 or player_money < reroll_cost:
 		reroll_button.disabled = true
 	
 	text_rect.anim_completed.connect(_on_text_rect_anim_completed)
@@ -52,12 +54,12 @@ func _on_reroll_button_pressed() -> void:
 	if rerolls_remaining > 0:
 		rerolled.emit(reroll_cost)
 
-
-func _on_ban_button_pressed() -> void:
-	if can_ban:
-		banned.emit(tower)
-	else:
-		ban_button.text = "Can't ban all towers of a rarity"
+#Ban feature cut out
+#func _on_ban_button_pressed() -> void:
+#	if can_ban:
+#		banned.emit(tower)
+#	else:
+#		ban_button.text = "Can't ban all towers of a rarity"
 
 func _on_text_rect_anim_completed() -> void:
 	AudioManager.set_music_low_pass_enabled(false)

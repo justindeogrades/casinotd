@@ -57,7 +57,7 @@ text = "Lives"
 [node name="BestWaveLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer3" unique_id=1527324813]
 layout_mode = 2
 theme = ExtResource("1_akbnd")
-theme_type_variation = &"StatsLabel"
+theme_type_variation = &"DescriptionLabel"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=784403783]
 layout_mode = 2

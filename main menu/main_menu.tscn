@@ -49,14 +49,14 @@ _data = {
 &"flash": SubResource("Animation_5qo5t")
 }
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6fy38"]
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("8_ldhbh")
 shader_parameter/color_offset_multiplier = 0.002000000095
 shader_parameter/black_offset_multiplier = 0.02000000095
 shader_parameter/color_offset = 0.00100000330737999
 shader_parameter/blur_amount = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6fy38"]
 
 [node name="MainMenu" type="PanelContainer" unique_id=85288571 node_paths=PackedStringArray("play_button", "confirm_play_button", "back_button", "headstart_button", "settings_button", "credits_button", "quit_button", "main_container", "play_container", "settings_panel", "credits_panel", "demo_label", "demo_label_player")]
 texture_filter = 1
@@ -146,6 +146,11 @@ horizontal_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MainContainer/DemoLabel" unique_id=1333932990]
 libraries/ = SubResource("AnimationLibrary_iohqi")
 
+[node name="VHSFilter" type="ColorRect" parent="." unique_id=1763139109]
+material = SubResource("ShaderMaterial_g4v7s")
+layout_mode = 2
+mouse_filter = 2
+
 [node name="SettingsContainer" parent="." unique_id=1838194872 instance=ExtResource("2_8f8xy")]
 visible = false
 layout_mode = 2
@@ -185,15 +190,15 @@ theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 32
 columns = 2
 
-[node name="DifficultyLabel" type="Label" parent="PlayContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1036300216]
+[node name="MapLabel" type="Label" parent="PlayContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1036300216]
 layout_mode = 2
-text = "Difficulty:"
+text = "Map:"
 
 [node name="OptionButton" type="OptionButton" parent="PlayContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1944352931]
 layout_mode = 2
 selected = 0
 item_count = 1
-popup/item_0/text = "Hard"
+popup/item_0/text = "Craps Table"
 popup/item_0/id = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PlayContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=799709394]
@@ -225,11 +230,6 @@ theme = ExtResource("4_6fy38")
 theme_type_variation = &"SmallButton"
 text = "Back"
 script = ExtResource("5_auhsi")
-
-[node name="VHSFilter" type="ColorRect" parent="." unique_id=1763139109]
-material = SubResource("ShaderMaterial_g4v7s")
-layout_mode = 2
-mouse_filter = 2
 
 [connection signal="pressed" from="MainContainer/Play" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="MainContainer/SettingsButton" to="." method="_on_settings_button_pressed"]

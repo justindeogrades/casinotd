@@ -15,7 +15,7 @@ bg_color = Color(0, 0, 0, 0.11764706)
 [sub_resource type="Theme" id="Theme_kcg5i"]
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_5ahax")
 
-[node name="TowerDataContainer" type="VBoxContainer" unique_id=935058739 node_paths=PackedStringArray("level_label", "name_label", "total_damage_label", "priority_label", "attribute_names_label", "attribute_data_label", "prio_forward_button", "prio_back_button", "upgrade_button", "reroll_label")]
+[node name="TowerDataContainer" type="VBoxContainer" unique_id=935058739 node_paths=PackedStringArray("level_label", "name_label", "shot_type_label", "total_damage_label", "best_damage_label", "priority_label", "attribute_names_label", "attribute_data_label", "prio_forward_button", "prio_back_button", "upgrade_button", "reroll_label")]
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 95.0
@@ -24,7 +24,9 @@ theme = SubResource("Theme_kcg5i")
 script = ExtResource("1_07o6m")
 level_label = NodePath("Level")
 name_label = NodePath("Name")
+shot_type_label = NodePath("ShotType")
 total_damage_label = NodePath("HBoxContainer2/TotalDamage")
+best_damage_label = NodePath("BestDamage")
 priority_label = NodePath("TargetPrioContainer/PriorityLabel")
 attribute_names_label = NodePath("HBoxContainer/AttributeNames")
 attribute_data_label = NodePath("HBoxContainer/AttributeData")
@@ -62,6 +64,12 @@ theme = ExtResource("3_1cen2")
 theme_type_variation = &"StatsLabel"
 text = "damage dealt"
 
+[node name="BestDamage" type="Label" parent="." unique_id=1875742157]
+visible = false
+layout_mode = 2
+theme_type_variation = &"DescriptionLabel"
+text = "Best:"
+
 [node name="TargetPrioContainer" type="HBoxContainer" parent="." unique_id=1597427011]
 layout_mode = 2
 alignment = 1
@@ -86,6 +94,12 @@ theme = ExtResource("3_1cen2")
 theme_type_variation = &"ArrowButton"
 text = ">"
 script = ExtResource("3_gxmpf")
+
+[node name="ShotType" type="Label" parent="." unique_id=126803318]
+layout_mode = 2
+theme_type_variation = &"DescriptionLabel"
+text = "Shot type:"
+horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1058473074]
 layout_mode = 2

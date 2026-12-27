@@ -99,3 +99,15 @@ static func rarity_to_string(r : int) -> String:
 		_:
 			push_error("Attempting to convert invalid rarity to colour!")
 			return " "
+
+static func shot_type_to_string(t : int) -> String:
+	match t:
+		type.VOLLEY:
+			return "Volley"
+		type.FAN:
+			return "Fan"
+		type.SURROUND:
+			return "Surround"
+		_:
+			push_error("Attempting to convert invalid shot type to string!")
+			return " "

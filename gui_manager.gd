@@ -83,7 +83,7 @@ func create_tower_selected_panel(tower : Tower, bannable : bool) -> void:
 	var reroll_cost = player.compute_reroll_cost()
 	
 	tower_selected_panel = tower_selected_panel_preload.instantiate()
-	tower_selected_panel.init(tower, reroll_cost, rerolls_remaining, ban_cost, bannable)
+	tower_selected_panel.init(tower, reroll_cost, player.money, rerolls_remaining, ban_cost, bannable)
 	tower_selected_panel.accepted.connect(_on_tower_selected_panel_accepted)
 	tower_selected_panel.rerolled.connect(_on_tower_selected_panel_rerolled)
 	tower_selected_panel.banned.connect(_on_tower_selected_panel_banned)

@@ -24,4 +24,5 @@ func load_file() -> Dictionary:
 	return NULL_DATA
 
 func clear_save_data() -> void:
+	Settings.set_headstart_enabled(false)
 	save_file(NULL_DATA)
