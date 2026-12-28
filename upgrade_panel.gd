@@ -12,6 +12,7 @@ var upgrade_data : Array[Array]
 #Expressed in percentages (100 times proportion)
 var face_probabilities : Array[float] = [50, 30, 15, 5]
 
+var player : Node
 var tower_to_upgrade : Tower
 var upgrade_option : Array[Vector2] = [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO]
 
@@ -40,7 +41,7 @@ func initialize_upgrade_data_array() -> void:
 	upgrade_data[G.att.RANGE] = [40, 46, 54, 80]
 	upgrade_data[G.att.CRIT_CHANCE] = [5, 8, 12, 20]
 	upgrade_data[G.att.CRIT_MULT] = [1, 1.4, 2, 2.8]
-	upgrade_data[G.att.PROJ_SPEED] = [200, 220, 250, 300]
+	upgrade_data[G.att.PROJ_SPEED] = [300, 400, 550, 750]
 	upgrade_data[G.att.PROJ_COUNT] = [1, 1, 1, 2]
 	upgrade_data[G.att.PIERCE] = [1, 1, 1, 2]
 
@@ -123,7 +124,7 @@ func refresh_reroll_button(with_new_tower : bool) -> void:
 	reroll_cost = tower_to_upgrade.upgrade_cost * 0.2
 	reroll_button.text = "Reroll - $" + str(reroll_cost) + " (" + str(rerolls_remaining) + " remaining)"
 	
-	if rerolls_remaining <= 0:
+	if rerolls_remaining <= 0 or player.money < reroll_cost:
 		reroll_button.disabled = true
 	else:
 		reroll_button.disabled = false
