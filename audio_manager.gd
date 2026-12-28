@@ -23,6 +23,9 @@ var current_song : AudioStreamPlayer = null
 @export_category("Projectiles")
 @export var shoot_a_sfx : AudioStreamPlayer
 @export var shoot_b_sfx : AudioStreamPlayer
+@export var explosion_a_sfx : AudioStreamPlayer
+@export var explosion_b_sfx : AudioStreamPlayer
+@export var explosion_c_sfx : AudioStreamPlayer
 @export var cob_cannon_projectile_explosion_sfx : AudioStreamPlayer
 @export_category("Tower Placement")
 @export var tower_placement_success_sfx : AudioStreamPlayer
@@ -44,6 +47,7 @@ var current_song : AudioStreamPlayer = null
 @onready var hits : Array[AudioStreamPlayer] = [hit_sfx, crit_sfx, doublecrit_sfx, triplecrit_sfx, multicrit_sfx]
 @onready var selecteds : Array[AudioStreamPlayer] = [common_selected_sfx, uncommon_selected_sfx, rare_selected_sfx, legendary_selected_sfx]
 @onready var shoots : Array[AudioStreamPlayer] = [shoot_a_sfx, shoot_b_sfx]
+@onready var explosions : Array[AudioStreamPlayer] = [explosion_a_sfx, explosion_b_sfx, explosion_c_sfx]
 @onready var money_gains : Array[AudioStreamPlayer] = [money_gain_a_sfx, money_gain_b_sfx, money_gain_c_sfx, money_gain_d_sfx]
 @onready var money_spends : Array[AudioStreamPlayer] = [money_spend_a_sfx, money_spend_b_sfx]
 
@@ -52,6 +56,10 @@ func play_sound_with_random_pitch(sound : AudioStreamPlayer, range : float) -> v
 	
 	sound.pitch_scale = 1 + pitch_offset
 	sound.play()
+
+func play_random_sound_from_list(list : Array[AudioStreamPlayer]):
+	var index = randi_range(0, list.size() - 1)
+	list[index].play()
 
 func change_song_to(next_song : AudioStreamPlayer) -> void:
 	if current_song != null:

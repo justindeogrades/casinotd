@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://f44cq6clyi2y"
+path="res://.godot/imported/explosion b.mp3-bd0c332ab5b21a7343a376e3b3007ae2.mp3str"
+
+[deps]
+
+source_file="res://sounds/sfx/projectiles/explosion/explosion b.mp3"
+dest_files=["res://.godot/imported/explosion b.mp3-bd0c332ab5b21a7343a376e3b3007ae2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

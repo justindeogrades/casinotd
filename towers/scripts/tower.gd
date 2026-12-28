@@ -120,8 +120,9 @@ func rotate_sprite_to_target(target : Vector2) -> void:
 		layer_sprite.rotate(PI / 2)
 
 func shoot(type : int, dir : Vector2, target : Mob) -> void:
-	var sound_index = randi_range(0, AudioManager.shoots.size() - 1)
-	AudioManager.shoots[sound_index].play()
+	#var sound_index = randi_range(0, AudioManager.shoots.size() - 1)
+	#AudioManager.shoots[sound_index].play()
+	AudioManager.play_random_sound_from_list(AudioManager.shoots)
 	
 	match type:
 		G.type.VOLLEY:

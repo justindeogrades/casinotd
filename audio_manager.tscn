@@ -16,9 +16,11 @@
 [ext_resource type="AudioStream" uid="uid://b5clrsvyd245w" path="res://sounds/sfx/buttons/button click.mp3" id="14_86pii"]
 [ext_resource type="AudioStream" uid="uid://cxw1vtapw43h" path="res://sounds/sfx/projectiles/shoot a.mp3" id="15_mfnxe"]
 [ext_resource type="AudioStream" uid="uid://civ0y4y5cf7yj" path="res://sounds/sfx/projectiles/shoot b.mp3" id="16_astvc"]
-[ext_resource type="AudioStream" uid="uid://ckq2qoix7x5jk" path="res://sounds/sfx/projectiles/cob cannon explosion.mp3" id="17_e4pva"]
+[ext_resource type="AudioStream" uid="uid://dts0um8orfmh8" path="res://sounds/sfx/projectiles/explosion/explosion a.mp3" id="17_7l730"]
 [ext_resource type="AudioStream" uid="uid://dg3qsteenxjvg" path="res://sounds/sfx/tower placement/tower placement success.mp3" id="17_ma34g"]
 [ext_resource type="AudioStream" uid="uid://dynvx2dpsw25o" path="res://sounds/sfx/tower placement/tower placement fail.mp3" id="18_hokuy"]
+[ext_resource type="AudioStream" uid="uid://f44cq6clyi2y" path="res://sounds/sfx/projectiles/explosion/explosion b.mp3" id="18_nkxx2"]
+[ext_resource type="AudioStream" uid="uid://ukpiesac1opd" path="res://sounds/sfx/projectiles/explosion/explosion c.mp3" id="19_8bpql"]
 [ext_resource type="AudioStream" uid="uid://dmqyvi4fywcbl" path="res://sounds/sfx/wave clear.mp3" id="19_hokuy"]
 [ext_resource type="AudioStream" uid="uid://4hp61muslqu3" path="res://sounds/sfx/money/money gain a.mp3" id="20_rfos7"]
 [ext_resource type="AudioStream" uid="uid://ddneukm706wlj" path="res://sounds/sfx/money/money gain b.mp3" id="21_o2ba0"]
@@ -29,7 +31,7 @@
 [ext_resource type="AudioStream" uid="uid://d3reeqsk8jomc" path="res://sounds/music/spin, spin, spin unmastered.mp3" id="26_o2ba0"]
 [ext_resource type="AudioStream" uid="uid://crk5rqvlak1jx" path="res://sounds/music/i need to gamble.mp3" id="28_hbb3y"]
 
-[node name="AudioManager" type="Node" unique_id=331373769 node_paths=PackedStringArray("hit_sfx", "crit_sfx", "doublecrit_sfx", "triplecrit_sfx", "multicrit_sfx", "common_selected_sfx", "uncommon_selected_sfx", "rare_selected_sfx", "legendary_selected_sfx", "card_deal_sfx", "card_hover_sfx", "card_sparkle_sfx", "button_hover_sfx", "button_pressed_sfx", "shoot_a_sfx", "shoot_b_sfx", "cob_cannon_projectile_explosion_sfx", "tower_placement_success_sfx", "tower_placement_failure_sfx", "money_gain_a_sfx", "money_gain_b_sfx", "money_gain_c_sfx", "money_gain_d_sfx", "money_spend_a_sfx", "money_spend_b_sfx", "spin_spin_spin_music", "i_need_to_gamble_music", "slot_machine_sfx", "wave_clear_sfx")]
+[node name="AudioManager" type="Node" unique_id=331373769 node_paths=PackedStringArray("hit_sfx", "crit_sfx", "doublecrit_sfx", "triplecrit_sfx", "multicrit_sfx", "common_selected_sfx", "uncommon_selected_sfx", "rare_selected_sfx", "legendary_selected_sfx", "card_deal_sfx", "card_hover_sfx", "card_sparkle_sfx", "button_hover_sfx", "button_pressed_sfx", "shoot_a_sfx", "shoot_b_sfx", "explosion_a_sfx", "explosion_b_sfx", "explosion_c_sfx", "cob_cannon_projectile_explosion_sfx", "tower_placement_success_sfx", "tower_placement_failure_sfx", "money_gain_a_sfx", "money_gain_b_sfx", "money_gain_c_sfx", "money_gain_d_sfx", "money_spend_a_sfx", "money_spend_b_sfx", "spin_spin_spin_music", "i_need_to_gamble_music", "slot_machine_sfx", "wave_clear_sfx")]
 process_mode = 3
 script = ExtResource("1_jisk1")
 hit_sfx = NodePath("HitSFX")
@@ -48,7 +50,10 @@ button_hover_sfx = NodePath("ButtonHoverSFX")
 button_pressed_sfx = NodePath("ButtonPressedSFX")
 shoot_a_sfx = NodePath("ShootASFX")
 shoot_b_sfx = NodePath("ShootBSFX")
-cob_cannon_projectile_explosion_sfx = NodePath("CobCannonExplosionSFX")
+explosion_a_sfx = NodePath("ExplosionASFX")
+explosion_b_sfx = NodePath("ExplosionBSFX")
+explosion_c_sfx = NodePath("ExplosionCSFX")
+cob_cannon_projectile_explosion_sfx = NodePath("")
 tower_placement_success_sfx = NodePath("TowerPlacementSuccessSFX")
 tower_placement_failure_sfx = NodePath("TowerPlacementFailureSFX")
 money_gain_a_sfx = NodePath("MoneyGainASFX")
@@ -136,8 +141,27 @@ stream = ExtResource("16_astvc")
 max_polyphony = 10
 bus = &"SFX"
 
-[node name="CobCannonExplosionSFX" type="AudioStreamPlayer" parent="." unique_id=1262458199]
-stream = ExtResource("17_e4pva")
+[node name="ExplosionASFX" type="AudioStreamPlayer" parent="." unique_id=536964676]
+stream = ExtResource("17_7l730")
+volume_db = 0.8
+pitch_scale = 1.2
+mix_target = 2
+max_polyphony = 10
+bus = &"SFX"
+
+[node name="ExplosionBSFX" type="AudioStreamPlayer" parent="." unique_id=18603312]
+stream = ExtResource("18_nkxx2")
+volume_db = 0.8
+pitch_scale = 1.2
+mix_target = 2
+max_polyphony = 10
+bus = &"SFX"
+
+[node name="ExplosionCSFX" type="AudioStreamPlayer" parent="." unique_id=1838809835]
+stream = ExtResource("19_8bpql")
+volume_db = 0.8
+pitch_scale = 1.2
+mix_target = 2
 max_polyphony = 10
 bus = &"SFX"
 
