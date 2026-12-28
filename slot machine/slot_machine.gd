@@ -11,6 +11,8 @@ extends Node
 @export var spin_time_randomness_range : float
 @export var symbol_count : int
 @export var speed_curve : Curve
+@export_category("Animation")
+@export var anim_player : AnimationPlayer
 
 #Initialize with 4 empty lists
 var sorted_towers : Array[Array] = [[], [], [], []]
@@ -35,6 +37,7 @@ signal tower_selected(tower : Tower, bannable : bool)
 func _ready() -> void:
 	#Centers the line
 	#$Line.position.y = $Line.get_viewport_rect().size.y / 2
+	anim_player.play("fly_in")
 	pass
 
 func init(banned_towers : Array) -> void:
@@ -58,7 +61,8 @@ func init(banned_towers : Array) -> void:
 	for i in symbol_count:
 		#360 is the symbol height
 		#create_symbol(540 - 360 * i)
-		create_symbol(viewport_y - symbol_y_offset * i)
+		#create_symbol(viewport_y - symbol_y_offset * i)
+		create_symbol(-symbol_y_offset * (i + 1))
 	
 	#Ensures it appears in front of towers
 	#$ColorRect.set_z_index(G.SELECTED_TOWER_Z + 1)
