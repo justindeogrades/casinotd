@@ -18,6 +18,8 @@ var max_waves : int
 signal update_requested
 
 func _ready() -> void:
+	z_index = G.SIDE_PANEL_Z
+	
 	player = get_parent().get_parent()
 	tower_data_container.player = player
 	

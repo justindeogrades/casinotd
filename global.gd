@@ -6,7 +6,9 @@ const MOB_Z = [2, 3, 4, 5]
 const TOWER_Z = 6
 const SELECTED_TOWER_Z = 7
 const TOWER_GHOST_Z = 8
+const SIDE_PANEL_Z = 9
 const SYMBOL_Z = 10
+const TRANSITION_Z = 10
 const SPLASH_TEXT_Z = 11
 
 enum rarity {

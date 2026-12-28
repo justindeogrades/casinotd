@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://da42xg3bwce4i"]
 
 [ext_resource type="Texture2D" uid="uid://bb1yya08xqr6p" path="res://track_placeholder.png" id="1_05x41"]
+[ext_resource type="PackedScene" uid="uid://clke1f0temded" path="res://curtains_transition.tscn" id="1_gqbix"]
 [ext_resource type="Script" uid="uid://ppa8e66lf7vx" path="res://player.gd" id="3_gqbix"]
 [ext_resource type="PackedScene" uid="uid://c7hv7onn8kjg6" path="res://waves/wave_manager.tscn" id="4_oysan"]
 [ext_resource type="PackedScene" uid="uid://cxgm5ilq32svq" path="res://towers/tower_placer.tscn" id="5_sb2pt"]
@@ -57,3 +58,10 @@ z_index = 1001
 z_as_relative = false
 offset_right = 0.0
 offset_bottom = 0.0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=982707701]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CurtainsTransition" parent="CenterContainer" unique_id=1852817481 instance=ExtResource("1_gqbix")]
+layout_mode = 2
