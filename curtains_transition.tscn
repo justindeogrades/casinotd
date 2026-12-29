@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://clke1f0temded"]
 
-[ext_resource type="Script" uid="uid://b0hw7dfddcs21" path="res://curtains_transition.gd" id="1_d8fgh"]
+[ext_resource type="Script" uid="uid://hrdwkk6pjd2g" path="res://simple_animation.gd" id="1_d8fgh"]
 
 [sub_resource type="Animation" id="Animation_lyxj5"]
 length = 0.001
@@ -76,7 +76,7 @@ _data = {
 &"curtains_open": SubResource("Animation_d8fgh")
 }
 
-[node name="CurtainsTransition" type="Control" unique_id=1852817481 node_paths=PackedStringArray("anim_player")]
+[node name="CurtainsTransition" type="Control" unique_id=1852817481 node_paths=PackedStringArray("anim_players")]
 custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 3
 anchors_preset = 15
@@ -85,7 +85,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_d8fgh")
-anim_player = NodePath("AnimationPlayer")
+anim_players = [NodePath("AnimationPlayer")]
+anim_names = Array[String](["curtains_open"])
 
 [node name="LeftCurtain" type="ColorRect" parent="." unique_id=426252995]
 layout_mode = 1

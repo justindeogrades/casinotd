@@ -15,6 +15,9 @@ var buttons : Array[Button]
 
 var max_waves : int
 
+var money_gain_col : Color = Color.from_rgba8(51, 152, 75)
+var money_loss_col : Color = Color.from_rgba8(196, 36, 48)
+
 signal update_requested
 
 func _ready() -> void:
@@ -40,7 +43,21 @@ func init_buttons_array() -> void:
 
 func add_money_feed_label(amount : int) -> void:
 	var money_feed_instance = money_feed_resource.instantiate()
-	money_feed_instance.init(amount)
+	#money_feed_instance.init(amount)
+	
+	var sign_char : String
+	
+	if amount >= 0:
+		sign_char = "+"
+		#label_settings.font_color = positive_col
+		money_feed_instance.set("theme_override_colors/font_color", money_gain_col)
+	else:
+		sign_char = ""
+		#label_settings.font_color = negative_col
+		money_feed_instance.set("theme_override_colors/font_color", money_loss_col)
+	
+	money_feed_instance.text = sign_char + str(amount)
+	
 	money_feed_container.add_child(money_feed_instance)
 	money_feed_container.move_child(money_feed_instance, 0)
 

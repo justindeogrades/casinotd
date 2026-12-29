@@ -27,7 +27,7 @@ func _ready() -> void:
 	headstart_button.set_pressed_no_signal(Settings.get_headstart_enabled())
 	
 	#Ugly because temporary
-	demo_label_player.play("flash")
+	#demo_label_player.play("flash")
 
 func reset_visibilities() -> void:
 	main_container.visible = true

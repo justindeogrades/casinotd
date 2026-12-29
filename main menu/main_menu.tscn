@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bs1oxmvgstayd" path="res://credits_panel.tscn" id="3_m48o8"]
 [ext_resource type="Theme" uid="uid://befdv2ny1undv" path="res://themes/main menu/main_menu.tres" id="4_6fy38"]
 [ext_resource type="Script" uid="uid://5lkadq7t85tm" path="res://main_menu_button.gd" id="5_auhsi"]
+[ext_resource type="Script" uid="uid://hrdwkk6pjd2g" path="res://simple_animation.gd" id="6_iohqi"]
 [ext_resource type="Shader" uid="uid://oe4o7u0w52nr" path="res://main menu/vhs.gdshader" id="8_ldhbh"]
 [ext_resource type="Texture2D" uid="uid://bjnx821pehcii" path="res://main menu/settings_bar.png" id="9_5qo5t"]
 
@@ -131,7 +132,7 @@ theme = ExtResource("4_6fy38")
 text = "Quit"
 script = ExtResource("5_auhsi")
 
-[node name="DemoLabel" type="Label" parent="MainContainer" unique_id=1789498427]
+[node name="DemoLabel" type="Label" parent="MainContainer" unique_id=1789498427 node_paths=PackedStringArray("anim_players")]
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(350, -550)
@@ -142,6 +143,9 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 48
 text = "THE DEMO!"
 horizontal_alignment = 1
+script = ExtResource("6_iohqi")
+anim_players = [NodePath("AnimationPlayer")]
+anim_names = Array[String](["flash"])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MainContainer/DemoLabel" unique_id=1333932990]
 libraries/ = SubResource("AnimationLibrary_iohqi")

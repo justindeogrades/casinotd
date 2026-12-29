@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://8e42mdf7dhfo"]
 
-[ext_resource type="Script" uid="uid://cnrufdmrl6ahc" path="res://new_best_icon.gd" id="1_78ury"]
+[ext_resource type="Script" uid="uid://hrdwkk6pjd2g" path="res://simple_animation.gd" id="1_78ury"]
 [ext_resource type="Texture2D" uid="uid://0qikfpt18xdk" path="res://particles/particle a no outline.png" id="2_yh8ib"]
 [ext_resource type="Theme" uid="uid://dl4tj1nwwtawn" path="res://themes/game.tres" id="3_4vlce"]
 
@@ -63,7 +63,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_g3jry"]
 resource_name = "flash"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -113,7 +113,7 @@ _data = {
 &"resize": SubResource("Animation_iqo2e")
 }
 
-[node name="NewBestIcon" type="Control" unique_id=984166928 node_paths=PackedStringArray("resize_player", "flash_player")]
+[node name="NewBestIcon" type="Control" unique_id=984166928 node_paths=PackedStringArray("anim_players")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -128,8 +128,8 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 6
 script = ExtResource("1_78ury")
-resize_player = NodePath("ResizePlayer")
-flash_player = NodePath("FlashPlayer")
+anim_players = [NodePath("ResizePlayer"), NodePath("FlashPlayer")]
+anim_names = Array[String](["resize", "flash"])
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=883304464]
 modulate = Color(1, 0.78431374, 0.14509805, 1)

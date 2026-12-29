@@ -31,7 +31,7 @@
 [ext_resource type="AudioStream" uid="uid://d3reeqsk8jomc" path="res://sounds/music/spin, spin, spin unmastered.mp3" id="26_o2ba0"]
 [ext_resource type="AudioStream" uid="uid://crk5rqvlak1jx" path="res://sounds/music/i need to gamble.mp3" id="28_hbb3y"]
 
-[node name="AudioManager" type="Node" unique_id=331373769 node_paths=PackedStringArray("hit_sfx", "crit_sfx", "doublecrit_sfx", "triplecrit_sfx", "multicrit_sfx", "common_selected_sfx", "uncommon_selected_sfx", "rare_selected_sfx", "legendary_selected_sfx", "card_deal_sfx", "card_hover_sfx", "card_sparkle_sfx", "button_hover_sfx", "button_pressed_sfx", "shoot_a_sfx", "shoot_b_sfx", "explosion_a_sfx", "explosion_b_sfx", "explosion_c_sfx", "cob_cannon_projectile_explosion_sfx", "tower_placement_success_sfx", "tower_placement_failure_sfx", "money_gain_a_sfx", "money_gain_b_sfx", "money_gain_c_sfx", "money_gain_d_sfx", "money_spend_a_sfx", "money_spend_b_sfx", "spin_spin_spin_music", "i_need_to_gamble_music", "slot_machine_sfx", "wave_clear_sfx")]
+[node name="AudioManager" type="Node" unique_id=331373769 node_paths=PackedStringArray("hit_sfx", "crit_sfx", "doublecrit_sfx", "triplecrit_sfx", "multicrit_sfx", "common_selected_sfx", "uncommon_selected_sfx", "rare_selected_sfx", "legendary_selected_sfx", "card_deal_sfx", "card_hover_sfx", "card_sparkle_sfx", "button_hover_sfx", "button_pressed_sfx", "shoot_a_sfx", "shoot_b_sfx", "explosion_a_sfx", "explosion_b_sfx", "explosion_c_sfx", "tower_placement_success_sfx", "tower_placement_failure_sfx", "money_gain_a_sfx", "money_gain_b_sfx", "money_gain_c_sfx", "money_gain_d_sfx", "money_spend_a_sfx", "money_spend_b_sfx", "spin_spin_spin_music", "i_need_to_gamble_music", "slot_machine_sfx", "wave_clear_sfx")]
 process_mode = 3
 script = ExtResource("1_jisk1")
 hit_sfx = NodePath("HitSFX")
@@ -53,7 +53,6 @@ shoot_b_sfx = NodePath("ShootBSFX")
 explosion_a_sfx = NodePath("ExplosionASFX")
 explosion_b_sfx = NodePath("ExplosionBSFX")
 explosion_c_sfx = NodePath("ExplosionCSFX")
-cob_cannon_projectile_explosion_sfx = NodePath("")
 tower_placement_success_sfx = NodePath("TowerPlacementSuccessSFX")
 tower_placement_failure_sfx = NodePath("TowerPlacementFailureSFX")
 money_gain_a_sfx = NodePath("MoneyGainASFX")
