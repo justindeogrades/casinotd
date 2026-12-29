@@ -18,6 +18,8 @@ var max_waves : int
 var money_gain_col : Color = Color.from_rgba8(51, 152, 75)
 var money_loss_col : Color = Color.from_rgba8(196, 36, 48)
 
+const MAX_MONEY_FEED_LABELS = 4
+
 signal update_requested
 
 func _ready() -> void:
@@ -60,6 +62,11 @@ func add_money_feed_label(amount : int) -> void:
 	
 	money_feed_container.add_child(money_feed_instance)
 	money_feed_container.move_child(money_feed_instance, 0)
+	
+	
+	
+	if money_feed_container.get_child_count() > MAX_MONEY_FEED_LABELS:
+		money_feed_container.get_child(MAX_MONEY_FEED_LABELS).queue_free()
 
 #ONLY to be called from the player
 func update_all(money : int, wave_at : int, tower_cost : int, reroll_cost : int, max_rerolls : int, wave_active : bool):

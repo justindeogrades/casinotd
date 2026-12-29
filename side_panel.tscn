@@ -78,8 +78,8 @@ difference_threshold = 50
 threshold_exceeded_multiplier = 2
 
 [node name="MoneyFeedContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1760351751]
-custom_minimum_size = Vector2(0, 150)
-custom_maximum_size = Vector2(-1, 150)
+custom_minimum_size = Vector2(0, 100)
+custom_maximum_size = Vector2(-1, 100)
 layout_mode = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=564734065]
